@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Z List of Green Flags</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #4CAF50, #81C784);
+            color: white;
+            font-size: 28px;
+            margin-bottom: 0;
+        }
+
+        .table-container {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #e8f5e9;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        tr:hover {
+            background-color: #f1f8e9;
+            cursor: pointer;
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+
+        .letter {
+            font-weight: bold;
+            color: #388e3c;
+            font-size: 18px;
+        }
+
+        .description {
+            color: #555;
+            font-size: 16px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 600px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: filter 2s ease;
+        }
+
+        .modal-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+            transition: color 2s ease;
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.8);
+            border-radius: 10px;
+        }
+
+        .audio-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .play-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+
+        .play-button:hover {
+            background: #45a049;
+        }
+
+        .progress-bar {
+            width: 70%;
+            height: 5px;
+            background: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: #4CAF50;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        @media (max-width: 600px) {
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>A-Z List of Green Flags sa Relasyong Tagalog</h1>
+        
+        <div class="table-container">
+            <table id="greenFlagsTable">
+                <thead>
+                    <tr>
+                        <th>Letter</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-letter="A" data-description="Alalayan" data-image="https://picsum.photos/seed/alalayan/400/300.jpg">
+                        <td><span class="letter">A</span></td>
+                        <td><span class="description">Alalayan</span></td>
+                    </tr>
+                    <tr data-letter="B" data-description="Bukas-puso" data-image="https://picsum.photos/seed/bukaspuso/400/300.jpg">
+                        <td><span class="letter">B</span></td>
+                        <td><span class="description">Bukas-puso</span></td>
+                    </tr>
+                    <tr data-letter="C" data-description="Patuloy" data-image="https://picsum.photos/seed/patuloy/400/300.jpg">
+                        <td><span class="letter">C</span></td>
+                        <td><span class="description">Patuloy</span></td>
+                    </tr>
+                    <tr data-letter="D" data-description="Depende" data-image="https://picsum.photos/seed/depende/400/300.jpg">
+                        <td><span class="letter">D</span></td>
+                        <td><span class="description">Depende</span></td>
+                    </tr>
+                    <tr data-letter="E" data-description="Empatiko" data-image="https://picsum.photos/seed/empatiko/400/300.jpg">
+                        <td><span class="letter">E</span></td>
+                        <td><span class="description">Empatiko</span></td>
+                    </tr>
+                    <tr data-letter="F" data-description="Tapat" data-image="https://picsum.photos/seed/tapat/400/300.jpg">
+                        <td><span class="letter">F</span></td>
+                        <td><span class="description">Tapat</span></td>
+                    </tr>
+                    <tr data-letter="G" data-description="Mapagbigay" data-image="https://picsum.photos/seed/mapagbigay/400/300.jpg">
+                        <td><span class="letter">G</span></td>
+                        <td><span class="description">Mapagbigay</span></td>
+                    </tr>
+                    <tr data-letter="H" data-description="Humihigit" data-image="https://picsum.photos/seed/humihigit/400/300.jpg">
+                        <td><span class="letter">H</span></td>
+                        <td><span class="description">Humihigit</span></td>
+                    </tr>
+                    <tr data-letter="I" data-description="Inaasikaso" data-image="https://picsum.photos/seed/inaasikaso/400/300.jpg">
+                        <td><span class="letter">I</span></td>
+                        <td><span class="description">Inaasikaso</span></td>
+                    </tr>
+                    <tr data-letter="J" data-description="Jalantikan" data-image="https://picsum.photos/seed/jalantikan/400/300.jpg">
+                        <td><span class="letter">J</span></td>
+                        <td><span class="description">Jalantikan</span></td>
+                    </tr>
+                    <tr data-letter="K" data-description="Komunikasyon" data-image="https://picsum.photos/seed/komunikasyon/400/300.jpg">
+                        <td><span class="letter">K</span></td>
+                        <td><span class="description">Komunikasyon</span></td>
+                    </tr>
+                    <tr data-letter="L" data-description="Loyalidad" data-image="https://picsum.photos/seed/loyalidad/400/300.jpg">
+                        <td><span class="letter">L</span></td>
+                        <td><span class="description">Loyalidad</span></td>
+                    </tr>
+                    <tr data-letter="M" data-description="Malapit sa pamilya" data-image="https://picsum.photos/seed/malapitsapamilya/400/300.jpg">
+                        <td><span class="letter">M</span></td>
+                        <td><span class="description">Malapit sa pamilya</span></td>
+                    </tr>
+                    <tr data-letter="N" data-description="Nagpapasalamat" data-image="https://picsum.photos/seed/nagpapasalamat/400/300.jpg">
+                        <td><span class="letter">N</span></td>
+                        <td><span class="description">Nagpapasalamat</span></td>
+                    </tr>
+                    <tr data-letter="O" data-description="Bukas-isip" data-image="https://picsum.photos/seed/bukasisip/400/300.jpg">
+                        <td><span class="letter">O</span></td>
+                        <td><span class="description">Bukas-isip</span></td>
+                    </tr>
+                    <tr data-letter="P" data-description="Puspos ng pagmamahal" data-image="https://picsum.photos/seed/pusposngpagmamahal/400/300.jpg">
+                        <td><span class="letter">P</span></td>
+                        <td><span class="description">Puspos ng pagmamahal</span></td>
+                    </tr>
+                    <tr data-letter="Q" data-description="Oras na kalidad" data-image="https://picsum.photos/seed/orasnakalidad/400/300.jpg">
+                        <td><span class="letter">Q</span></td>
+                        <td><span class="description">Oras na kalidad</span></td>
+                    </tr>
+                    <tr data-letter="R" data-description="Respeto" data-image="https://picsum.photos/seed/respeto/400/300.jpg">
+                        <td><span class="letter">R</span></td>
+                        <td><span class="description">Respeto</span></td>
+                    </tr>
+                    <tr data-letter="S" data-description="Sumusuporta" data-image="https://picsum.photos/seed/sumusuporta/400/300.jpg">
+                        <td><span class="letter">S</span></td>
+                        <td><span class="description">Sumusuporta</span></td>
+                    </tr>
+                    <tr data-letter="T" data-description="Mapagkakatiwalaan" data-image="https://picsum.photos/seed/mapagkakatiwalaan/400/300.jpg">
+                        <td><span class="letter">T</span></td>
+                        <td><span class="description">Mapagkakatiwalaan</span></td>
+                    </tr>
+                    <tr data-letter="U" data-description="Naunawaan" data-image="https://picsum.photos/seed/naunawaan/400/300.jpg">
+                        <td><span class="letter">U</span></td>
+                        <td><span class="description">Naunawaan</span></td>
+                    </tr>
+                    <tr data-letter="V" data-description="May prinsipyo" data-image="https://picsum.photos/seed/mayprinsipyo/400/300.jpg">
+                        <td><span class="letter">V</span></td>
+                        <td><span class="description">May prinsipyo</span></td>
+                    </tr>
+                    <tr data-letter="W" data-description="Walang pagbabanta" data-image="https://picsum.photos/seed/walangpagbabanta/400/300.jpg">
+                        <td><span class="letter">W</span></td>
+                        <td><span class="description">Walang pagbabanta</span></td>
+                    </tr>
+                    <tr data-letter="X" data-description="Ekselente" data-image="https://picsum.photos/seed/ekselente/400/300.jpg">
+                        <td><span class="letter">X</span></td>
+                        <td><span class="description">Ekselente</span></td>
+                    </tr>
+                    <tr data-letter="Y" data-description="Yunit ng pamilya" data-image="https://picsum.photos/seed/yunitngpamilya/400/300.jpg">
+                        <td><span class="letter">Y</span></td>
+                        <td><span class="description">Yunit ng pamilya</span></td>
+                    </tr>
+                    <tr data-letter="Z" data-description="Pagmamahal sa buhay" data-image="https://picsum.photos/seed/pagmamahalsabuhay/400/300.jpg">
+                        <td><span class="letter">Z</span></td>
+                        <td><span class="description">Pagmamahal sa buhay</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="flagModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <p id="modalText" class="modal-text"></p>
+            <div class="audio-controls">
+                <button id="playButton" class="play-button">Play Voice</button>
+                <div class="progress-bar">
+                    <div id="progress" class="progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Audio synthesis setup
+        const synth = window.speechSynthesis;
+
+        // Table rows click handler
+        document.querySelectorAll('#greenFlagsTable tbody tr').forEach(row => {
+            row.addEventListener('click', function() {
+                const letter = this.dataset.letter;
+                const description = this.dataset.description;
+                const imageUrl = this.dataset.image;
+                
+                // Set modal content
+                document.getElementById('modalImage').src = imageUrl;
+                document.getElementById('modalText').textContent = `${letter} - ${description}`;
+                
+                // Reset progress bar
+                document.getElementById('progress').style.width = '0%';
+                
+                // Show modal
+                document.getElementById('flagModal').style.display = 'block';
+                
+                // Start color transition effect
+                startColorTransition();
+            });
+        });
+
+        // Close modal when clicking close button
+        document.querySelector('.close').addEventListener('click', function() {
+            document.getElementById('flagModal').style.display = 'none';
+            stopAudio();
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('flagModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                stopAudio();
+            }
+        });
+
+        // Color transition effect
+        function startColorTransition() {
+            const modalImage = document.getElementById('modalImage');
+            const modalText = document.getElementById('modalText');
+            
+            // Apply glow effect
+            modalImage.classList.add('glow-effect');
+            modalText.classList.add('glow-effect');
+            
+            // Change colors repeatedly
+            let hue = 0;
+            const interval = setInterval(() => {
+                hue = (hue + 10) % 360;
+                modalImage.style.filter = `hue-rotate(${hue}deg) saturate(1.5)`;
+                modalText.style.color = `hsl(${hue}, 70%, 40%)`;
+            }, 2000);
+            
+            // Clear interval after 10 seconds
+            setTimeout(() => clearInterval(interval), 10000);
+        }
+
+        // Audio playback
+        let currentUtterance = null;
+        
+        document.getElementById('playButton').addEventListener('click', function() {
+            const modalText = document.getElementById('modalText').textContent;
+            speakText(modalText);
+        });
+
+        function speakText(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.lang = 'tl-PH'; // Tagalog language setting
+            
+            // Update progress bar during speech
+            currentUtterance.onstart = () => {
+                updateProgressBar();
+            };
+            
+            currentUtterance.onend = () => {
+                document.getElementById('progress').style.width = '100%';
+                setTimeout(() => {
+                    document.getElementById('progress').style.width = '0%';
+                }, 500);
+            };
+            
+            synth.speak(currentUtterance);
+        }
+
+        function updateProgressBar() {
+            const progressBar = document.getElementById('progress');
+            let width = 0;
+            const duration = currentUtterance ? currentUtterance.duration : 3000; // Fallback duration
+            
+            const interval = setInterval(() => {
+                if (!synth.speaking || !currentUtterance) {
+                    clearInterval(interval);
+                    return;
+                }
+                
+                width += 100 / (duration / 100);
+                if (width >= 100) width = 100;
+                progressBar.style.width = width + '%';
+            }, 100);
+        }
+
+        function stopAudio() {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            document.getElementById('progress').style.width = '0%';
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Green Flags Table loaded successfully!');
+        });
+    </script>
+</body>
+</html>
